@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx vitest run test/model-picker-state.test.ts test/model-picker-locked-instant.test.ts test/model-catalog-workflow.test.ts test/shell-compat.test.ts test/chat-models.test.ts test/renderer-chat-models.test.ts --reporter=dot
+      - run: npx vitest run test/content-script.test.ts test/continuation.test.ts test/resume-model.test.ts test/model-picker-state.test.ts test/model-picker-locked-instant.test.ts test/model-catalog-workflow.test.ts test/shell-compat.test.ts test/chat-models.test.ts test/renderer-chat-models.test.ts --reporter=dot
       - run: npm run dist:dir:x64
       - uses: actions/upload-artifact@v4
         with:
