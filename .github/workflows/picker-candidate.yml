@@ -1,0 +1,29 @@
+name: Native picker Windows candidate
+on:
+  push:
+    branches: [ci/native-model-picker-20261226]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: cdab3f3ea5768c528992070796a37b82994effff
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx vitest run test/model-picker-state.test.ts test/model-picker-locked-instant.test.ts test/model-catalog-workflow.test.ts test/model-catalog-background.test.ts test/chat-models.test.ts test/renderer-chat-models.test.ts test/content-script.test.ts test/chatgpt-dom-input.test.ts test/bridge.test.ts test/continuation.test.ts test/desktop-input-maintenance.test.ts test/input-delivery-integration.test.ts test/resume-model.test.ts test/session-input-history.test.ts test/session-input.test.ts test/shell-compat.test.ts --reporter=dot
+      - run: npm run dist:dir:x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CoS-native-picker-Windows-x64
+          path: release/win-unpacked
+          if-no-files-found: error
+          retention-days: 7
